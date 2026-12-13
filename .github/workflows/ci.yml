@@ -1,0 +1,10 @@
+name: Full App Ci
+on:
+  push:
+
+jobs:
+  testing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: This steps is just for testing
+        run: echo "Test passed"
