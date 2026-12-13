@@ -1,0 +1,11 @@
+{
+  "name": "sample-frontend",
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "eslint --no-config-lookup --rule 'semi: [\"error\", \"always\"]' .",
+    "test": "node -e \"const fs = require('fs'); if (!fs.existsSync('index.html')) process.exit(1); console.log('Frontend test passed');\""
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0"
+  }
+}

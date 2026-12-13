@@ -1,0 +1,12 @@
+{
+  "name": "sample-backend",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test",
+    "lint": "eslint --no-config-lookup --rule 'semi: [\"error\", \"always\"]' ."
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0"
+  }
+}
