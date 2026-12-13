@@ -36,4 +36,5 @@ jobs:
         with:
           push: true
           context: ./frontend
-          tags: ${{vars.DOCKERHUB_USERNAME}}/fullsstack-app
+          tags: ${{vars.DOCKERHUB_USERNAME}}/fullsstack-app-ci
+  #The
