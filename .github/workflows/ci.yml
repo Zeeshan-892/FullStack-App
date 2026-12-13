@@ -21,7 +21,7 @@ jobs:
 
   Build-Push:
     needs: [Checkout-Linting]
-    runs-on: ubunto-latest
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
