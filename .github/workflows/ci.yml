@@ -3,8 +3,38 @@ on:
   push:
 
 jobs:
-  testing:
+  Checkout-Linting:
     runs-on: ubuntu-latest
     steps:
-      - name: This steps is just for testing
-        run: echo "Test passed"
+      - name: Checkout App code
+        uses: actions/checkout@v4
+
+      - name: Install frontend dependencies
+        working-directory: ./frontend
+        run: npm install
+
+      - name: Linting frontend
+        working-directory: ./frontend
+        run: |
+          run npm lint
+          npx htmlhint index.html
+
+  Build-Push:
+    needs: [Checkout-Linting]
+    runs-on: ubunto-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Docker setup
+        uses: docker/login-action@v4
+        with:
+          username: zeeshan892
+          password: dckr_pat_wYSSkfhNK5lDEMSOAMYJIC6c558
+
+      - name: Docker image build and push
+        uses: docker/build-push-action@v4
+        with:
+          push: true
+          context: ./frontend
+          tags: zeeshan892/fullsstack-app
