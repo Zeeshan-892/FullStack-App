@@ -16,7 +16,7 @@ jobs:
       - name: Linting frontend
         working-directory: ./frontend
         run: |
-          run npm lint
+          npm run lint
           npx htmlhint index.html
 
   Build-Push:
