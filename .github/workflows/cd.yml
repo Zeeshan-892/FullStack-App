@@ -1,0 +1,36 @@
+name: Deployment Of App
+on:
+  workflow_run:
+    workflows: [Full App Ci]
+    types:
+      - completed
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  Deploy:
+    if: ${{github.event.workflow_run.conclusion == 'success'}}
+    runs-on: self-hosted
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Docker Login
+        uses: docker/login-action@v4
+        with:
+          username: ${{vars.DOCKERHUB_USERNAME}}
+          password: ${{secrets.DOCKERHUB_TOKEN}}
+
+      - name: Pull Latest Images
+        run: |
+          docker pull ${{vars.DOCKERHUB_USERNAME}}/fullstack-frontend
+          docker pull ${{vars.DOCKERHUB_USERNAME}}/fullstack-backend
+
+      - name: Stop and remove old containers
+        run: |
+          docker stop frontend-app backend-app || true
+          docker rm frontend-app backend-app || true
+
+      - name: Run updated containers
+        run: |
+          docker run -d --name backend-app -p 3000:3000 --restart unless-stopped ${{ vars.DOCKERHUB_USERNAME }}/fullstack-backend:latest
+          docker run -d --name frontend-app -p 80:80 --restart unless-stopped ${{ vars.DOCKERHUB_USERNAME }}/fullstack-frontend:latest
