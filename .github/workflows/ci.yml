@@ -36,7 +36,7 @@ jobs:
         with:
           push: true
           context: ./frontend
-          tags: ${{vars.DOCKERHUB_USERNAME}}/fullsstack-frontend
+          tags: ${{vars.DOCKERHUB_USERNAME}}/fullstack-frontend
 
   Checout-Linting-Backend:
     runs-on: ubuntu-latest
@@ -69,4 +69,4 @@ jobs:
         with:
           push: true
           context: ./backend
-          tags: ${{vars.DOCKERHUB_USERNAME}}/fullsstack-backend
+          tags: ${{vars.DOCKERHUB_USERNAME}}/fullstack-backend
