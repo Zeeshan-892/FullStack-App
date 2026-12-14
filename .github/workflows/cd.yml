@@ -32,5 +32,5 @@ jobs:
 
       - name: Run updated containers
         run: |
-          docker run -d --name backend-app -p 3000:3000 --restart unless-stopped ${{ vars.DOCKERHUB_USERNAME }}/fullstack-backend:latest
-          docker run -d --name frontend-app -p 80:80 --restart unless-stopped ${{ vars.DOCKERHUB_USERNAME }}/fullstack-frontend:latest
+          docker run -d --name backend-apps -p 3000:3000 --restart unless-stopped ${{ vars.DOCKERHUB_USERNAME }}/fullstack-backend:latest
+          docker run -d --name frontend-apps -p 80:80 --restart unless-stopped ${{ vars.DOCKERHUB_USERNAME }}/fullstack-frontend:latest
