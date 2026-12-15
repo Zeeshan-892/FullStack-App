@@ -1,7 +1,6 @@
 name: Full App Ci
 on:
-  push:
-
+  workflow_dispatch:
 jobs:
   Checkout-Linting:
     runs-on: ubuntu-latest

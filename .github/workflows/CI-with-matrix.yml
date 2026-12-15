@@ -2,7 +2,7 @@ name: Full App Ci
 on:
   # Schdule workflow
   schedule:
-    - cron: 0 2.31 * * *
+    - cron: "40 21 * * *"
 jobs:
   Checkout-Linting-frontend:
     runs-on: ubuntu-latest
