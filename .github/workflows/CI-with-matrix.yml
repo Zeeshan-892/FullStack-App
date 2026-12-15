@@ -1,0 +1,57 @@
+name: Full App Ci
+on:
+  push:
+
+jobs:
+  Checkout-Linting-frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout App code
+        uses: actions/checkout@v4
+
+      - name: Install frontend dependencies
+        working-directory: ./frontend
+        run: npm install
+
+      - name: Linting frontend
+        working-directory: ./frontend
+        run: |
+          npm run lint
+          npx htmlhint index.html
+
+  Checout-Linting-Backend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the backend
+        uses: actions/checkout@v4
+
+      - name: installing dependencies
+        working-directory: ./backend
+        run: npm install
+
+      - name: Linting backend
+        working-directory: ./backend
+        run: npm run lint
+
+  Build-Push:
+    needs: [Checout-Linting-Backend, Checkout-Linting-frontend]
+    strategy:
+      fail-fast: false
+      matrix:
+        build: [backend, frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Docker setup
+        uses: docker/login-action@v4
+        with:
+          username: ${{vars.DOCKERHUB_USERNAME}}
+          password: ${{secrets.DOCKERHUB_TOKEN}}
+      - name: Docker image build and push
+        uses: docker/build-push-action@v4
+        with:
+          push: true
+          context: ./${{matrix.build}}
+          tags: ${{vars.DOCKERHUB_USERNAME}}/fullstack-${{matrix.build}}
