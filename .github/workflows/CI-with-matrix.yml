@@ -1,7 +1,8 @@
 name: Full App Ci
 on:
-  push:
-
+  # Schdule workflow
+  schedule:
+    - cron: 0 2.31 * * *
 jobs:
   Checkout-Linting-frontend:
     runs-on: ubuntu-latest
